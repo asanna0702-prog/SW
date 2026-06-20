@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debate & Presentation AI Assistant</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header with Mode Switcher -->
+    <header class="app-header">
+      <div>
+        <h1>AI Prep Assistant</h1>
+        <div class="api-key-container" style="margin-top: 0.5rem; display: flex; gap: 0.5rem;">
+          <input type="password" id="api-key-input" placeholder="Gemini API Key" style="padding: 0.4rem; border-radius: 6px; border: 1px solid var(--panel-border); background: rgba(0,0,0,0.2); color: white; font-size: 0.8rem; width: 200px;">
+          <button id="btn-save-key" class="secondary-btn" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">키 저장</button>
+        </div>
+      </div>
+      <div class="mode-switcher">
+        <button id="btn-debate-mode" class="active">토론 (Debate)</button>
+        <button id="btn-presentation-mode">발표 (Presentation)</button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+      
+      <!-- Debate Form -->
+      <section id="debate-section" class="form-section active-section">
+        <h2>토론 준비하기</h2>
+        <div class="form-group">
+          <label for="debate-topic">주제 (Topic)</label>
+          <input type="text" id="debate-topic" placeholder="예: 기본소득제 도입 찬반">
+        </div>
+        
+        <div class="form-group">
+          <label>입장 (Stance)</label>
+          <div class="stance-selector">
+            <input type="radio" id="stance-pro" name="stance" value="찬성" checked>
+            <label for="stance-pro">찬성</label>
+            <input type="radio" id="stance-con" name="stance" value="반대">
+            <label for="stance-con">반대</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="debate-argument">핵심 주장 (Core Argument)</label>
+          <textarea id="debate-argument" rows="3" placeholder="당신의 핵심 주장을 작성해주세요."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>핵심 근거 (Evidence)</label>
+          <div id="evidence-container">
+            <div class="evidence-item">
+              <span class="evidence-number">1.</span>
+              <input type="text" class="evidence-input" placeholder="첫 번째 근거를 입력하세요">
+            </div>
+          </div>
+          <button type="button" id="btn-add-evidence" class="secondary-btn">+ 근거 추가하기</button>
+        </div>
+
+        <button type="button" id="btn-submit-debate" class="primary-btn">AI 분석 요청하기</button>
+      </section>
+
+      <!-- Presentation Form -->
+      <section id="presentation-section" class="form-section">
+        <h2>발표 준비하기</h2>
+        <div class="form-group">
+          <label for="presentation-title">발표 제목 (Title)</label>
+          <input type="text" id="presentation-title" placeholder="예: 인공지능이 현대 사회에 미치는 영향">
+        </div>
+
+        <div class="form-group">
+          <label for="presentation-script">대본 초안 (Script)</label>
+          <textarea id="presentation-script" rows="10" placeholder="발표 대본을 여기에 작성해주세요."></textarea>
+        </div>
+
+        <button type="button" id="btn-submit-presentation" class="primary-btn">AI 분석 요청하기</button>
+      </section>
+
+      <!-- Results Area -->
+      <section id="results-section" class="results-section hidden">
+        <div class="results-header">
+          <h2>분석 결과 (Analysis Results)</h2>
+          <button id="btn-reset" class="icon-btn" title="다시하기">↺</button>
+        </div>
+        
+        <div id="ai-response-container" class="ai-response-container">
+          <!-- AI responses will be injected here -->
+        </div>
+        
+        <!-- Feedback Modal / Inline Form for Re-rebuttal -->
+        <div id="feedback-area" class="feedback-area hidden">
+          <label for="user-rebuttal" id="feedback-label">재반박 / 수정 내용 입력:</label>
+          <div class="feedback-input-group">
+            <textarea id="user-rebuttal" rows="2" placeholder="AI의 지적에 대해 다시 반박하거나 내용을 수정해보세요."></textarea>
+            <button id="btn-submit-rebuttal" class="primary-btn">전송</button>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/ai-service.js"></script>
+  <script src="js/renderer.js"></script>
+</body>
+</html>

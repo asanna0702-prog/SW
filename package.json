@@ -1,0 +1,13 @@
+{
+  "name": "debate-prep-assistant",
+  "version": "1.0.0",
+  "description": "AI Assistant for Debate and Presentation Preparation",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^29.1.0"
+  }
+}
